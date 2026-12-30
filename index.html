@@ -164,7 +164,7 @@ function draw(){
  const mes=$('mes').value;
  $('privateSummary').hidden=tab!=='Minha aba';
  document.querySelectorAll('[data-t]').forEach(x=>x.hidden=x.dataset.t!==tab);
- $('nav').replaceChildren(...['Visão geral','Metas','Contas da casa','Minha aba','Cartões','Cobrar'].map(t=>{const b=btn(t,()=>{tab=t;draw()});b.setAttribute('aria-pressed',t===tab);const n=t==='Minha aba'?Object.values(K).filter(c=>!c.ok&&!c.pago).length:0;if(n){const q=el('span',n,'selo');q.setAttribute('aria-label',n+' pendente(s)');b.append(q)}return b}));
+ $('nav').replaceChildren(...['Visão geral','Metas','Contas da casa','Minha aba','Cartões','Cobrar'].map(t=>{const b=btn(t,()=>{tab=t;draw()});b.setAttribute('aria-pressed',t===tab);const n=t==='Minha aba'?Object.values(K).filter(c=>!c.ok&&!c.pago).length:t==='Cobrar'?Object.keys(A).filter(id=>S[id]&&!S[id].ok).length:0;if(n){const q=el('span',n,'selo');q.setAttribute('aria-label',n+' pendente(s)');b.append(q)}return b}));
  $('mes').hidden=false;$('fn').hidden=!uid||!!N[uid];$('fo').hidden=$('sug').hidden=!N[uid];
  $('metas').replaceChildren(...Object.entries(M).map(([id,m])=>{const c=el('div',null,'c'),vals=Object.entries(G).map(([u,g])=>[u,g.v[id]||0]).filter(x=>x[1]),t=vals.reduce((s,x)=>s+x[1],0),p=el('progress');
   p.max=m.alvo;p.value=t;c.append(row(el('strong',m.nome),owner&&del(()=>w('metas/'+id))),p,el('div',brl(t)+' de '+brl(m.alvo)+' · falta '+brl(Math.max(0,m.alvo-t)),'mu'));
@@ -197,8 +197,8 @@ function draw(){
  const meus=Object.entries(K).filter(x=>x[1].mes===mes);
  $('rec').replaceChildren(...meus.map(([id,c])=>row(((N[c.de]||{}).nome||'Alguém')+' · '+c.desc+' · '+brl(c.v),c.ok?el('span','pago ✓'):c.pago?el('span','aguardando confirmação'):btn('Já paguei',async()=>{await w(cp_(uid,id),{...c,pago:true})&&w('avisos/'+c.de+'/itens/'+id,{pago:true})}))));
  if(!meus.length)$('rec').append(el('p','Nada neste mês.','mu'));
- const m=doMes(),e=soma(m.entradas),sc=soma(meus.map(x=>x[1])),s=soma(m.saidas)+sc;
- $('mr').replaceChildren(el('div','Saldo: '+brl(e-s),'big'),el('div','Entradas '+brl(e)+' · Saídas '+brl(s)+' (cobranças '+brl(sc)+') · Falta pagar '+brl(soma(m.saidas.filter(i=>!i.ok))+soma(meus.map(x=>x[1]).filter(c=>!c.ok&&!c.pago))),'mu'));
+ const m=doMes(),recebido=soma(Object.values(S).filter(c=>c.ok&&c.mes===mes)),e=soma(m.entradas)+recebido,sc=soma(meus.map(x=>x[1])),s=soma(m.saidas)+sc;
+ $('mr').replaceChildren(el('div','Saldo: '+brl(e-s),'big'),el('div','Entradas '+brl(e)+' (cobranças recebidas '+brl(recebido)+') · Saídas '+brl(s)+' (cobranças '+brl(sc)+') · Falta pagar '+brl(soma(m.saidas.filter(i=>!i.ok))+soma(meus.map(x=>x[1]).filter(c=>!c.ok&&!c.pago))),'mu'));
  const falta=soma(m.saidas.filter(i=>!i.ok))+soma(meus.map(x=>x[1]).filter(c=>!c.ok&&!c.pago));
  $('res').replaceChildren(...[['Entradas do mês',e,''],['Saídas do mês',s,''],['Saldo',e-s,e<s?'ruim':''],['Falta pagar',falta,falta?'alerta':''],['A receber (total)',rec0(),'']].map(([t,v,k])=>{const x=el('div',t,'kpi '+k);x.append(el('b',brl(v)));return x}));
  [['entradas','Entradas'],['saidas','Gastos e dívidas']].forEach(([t,n])=>{$('mr').append(el('h2',n));m[t].forEach((i,x)=>$('mr').append(row(t==='saidas'?check(i.n+' · '+brl(i.v),i.ok,v=>salvaMes({...m,saidas:m.saidas.map((y,z)=>z===x?{...y,ok:v}:y)})):i.n+' · '+brl(i.v),del(()=>salvaMes({...m,[t]:m[t].filter((y,z)=>z!==x)})))))});
@@ -209,7 +209,7 @@ function draw(){
   return row(((c.para&&N[c.para]?.nome)||c.pessoa)+' · '+c.desc+' · '+(done?'quitado':'parcela '+prox+'/'+c.n+' '+brl(v)),
    !done&&c.para&&(sent?el('span','enviada '):btn('Cobrar',()=>cobrar(c.para,cid,{desc:c.desc+' (cartão '+prox+'/'+c.n+')',v,mes:$('mes').value}))),
    !done&&btn('Recebi',()=>w(priv()+'/'+id,{...c,pagas:prox})),del(()=>w(priv()+'/'+id)))}));
- $('env').replaceChildren(el('h2','A receber (todos os meses): '+brl(rec0())),...Object.entries(S).filter(x=>x[1].mes===mes).map(([id,c])=>row(((N[c.para]||{}).nome||'?')+' · '+c.desc+' · '+brl(c.v)+(c.ok?' · pago ✓':A[id]?' · diz que pagou':' · pendente'),
+ $('env').replaceChildren(el('h2','A receber (todos os meses): '+brl(rec0())),...Object.entries(S).filter(x=>x[1].mes===mes||(A[x[0]]&&!x[1].ok)).map(([id,c])=>row(((N[c.para]||{}).nome||'?')+' · '+c.desc+' · '+brl(c.v)+(c.ok?' · pago ✓':A[id]?' · diz que pagou':' · pendente'),
   !c.ok&&btn('Confirmar pagamento',async()=>{await w(cp_(c.para,id),{de:uid,desc:c.desc,v:c.v,mes:c.mes,pago:true,ok:true})&&w(priv()+'/lists/enviadas/'+id,{...c,ok:true})}),
   del(async()=>{await w(cp_(c.para,id))&&w(priv()+'/lists/enviadas/'+id)}))));
 }
@@ -245,6 +245,7 @@ async function start(){const s=await api('session');uid=s.uid;owner=s.admin;db=!
 let ouvindo=false;
 function ouvir(){
  if(ouvindo)return;ouvindo=true;
+ onSnapshot(collection(fs,'avisos/'+uid+'/itens'),()=>refresh().catch(()=>{}));
  onSnapshot(collection(fs,'cobrancas/'+uid+'/itens'),async snap=>{
   await refresh().catch(()=>{});
   const abertas=snap.docs.map(x=>x.data()).filter(c=>!c.ok&&!c.pago);
