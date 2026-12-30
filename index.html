@@ -67,15 +67,80 @@ section,.c,.kpi,#nav{background:#fffaf0;border-color:#e1d5bc;box-shadow:0 4px 14
 <section><h2>Compras e parcelas</h2><div id="purchaseList"></div></section><section><h2>Previsão das próximas faturas</h2><div id="forecast"></div></section></div>
 <div data-t="Cobrar"><section><h2>Nova cobrança</h2><form class="f" id="fk"><select id="kp" required aria-label="Pessoa"></select><input id="kd" required placeholder="Ex.: Aluguel" aria-label="Descrição"><input id="kv" type="number" step="0.01" min="0.01" required placeholder="Valor" aria-label="Valor"><button class="p">Cobrar</button></form><div id="env"></div></section></div>
 </div></main>
-<script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,updateDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+// Configuração do projeto
+const firebaseConfig = {
+  apiKey: "AIzaSyBvdf7WhtLEPDy4SB8I1bjGJbcQ0VNCijk",
+  authDomain: "nosso-mapa-financeiro.firebaseapp.com",
+  projectId: "nosso-mapa-financeiro",
+  storageBucket: "nosso-mapa-financeiro.firebasestorage.app",
+  messagingSenderId: "616562980503",
+  appId: "1:616562980503:web:eb255cdbe740a7f4bc5bd2"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
+const ref=p=>doc(fs,p);
+const erros={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/email-already-in-use':'Este e-mail já tem conta.','auth/weak-password':'Senha muito fraca.','auth/invalid-email':'E-mail inválido.','auth/too-many-requests':'Muitas tentativas. Aguarde um pouco.','permission-denied':'Sem permissão. Confira as regras do Firestore.'};
+
+async function firebaseApi(path,data){
+ const u=auth.currentUser,me=u&&u.uid;
+ if(path==='session'){
+  await auth.authStateReady();
+  const x=auth.currentUser;
+  if(!x||!(await getDoc(ref('membros/'+x.uid))).exists())return {uid:null,admin:false};
+  return {uid:x.uid,admin:(await getDoc(ref('admins/'+x.uid))).exists()};
+ }
+ if(path==='auth'){
+  const {mode,email,password}=data;
+  if(mode==='login'){
+   const c=await signInWithEmailAndPassword(auth,email,password);
+   if(!(await getDoc(ref('membros/'+c.user.uid))).exists()){await signOut(auth);throw Error('Cadastro incompleto. Use "Primeiro acesso".')}
+   return;
+  }
+  const nome=data.nome.trim(),convite=data.invite.trim();
+  if(!nome||!convite||password.length<8)throw Error('Preencha nome, código e uma senha com 8 caracteres ou mais.');
+  let c;
+  try{c=await createUserWithEmailAndPassword(auth,email,password)}
+  catch(e){if(e.code!=='auth/email-already-in-use')throw e;c=await signInWithEmailAndPassword(auth,email,password)}
+  const m=ref('membros/'+c.user.uid);
+  if((await getDoc(m)).exists())return;
+  try{await setDoc(m,{nome,convite})}
+  catch(e){await signOut(auth);throw e.code==='permission-denied'?Error('Código de convite incorreto.'):e}
+  return;
+ }
+ if(path==='logout')return signOut(auth);
+ if(path==='snapshot'){
+  const mine='data/users/'+me;
+  const cols=['membros','metas','guardado','conjunto',mine,mine+'/lists/meses',mine+'/lists/enviadas','cobrancas/'+me+'/itens','avisos/'+me+'/itens'];
+  const out={};
+  await Promise.all(cols.map(async p=>(await getDocs(collection(fs,p))).forEach(d=>out[p+'/'+d.id]=d.data())));
+  return out;
+ }
+ if(path==='write')return data.value?setDoc(ref(data.path),JSON.parse(JSON.stringify(data.value))):deleteDoc(ref(data.path));
+ if(path==='paid'){
+  const r=ref('cobrancas/'+me+'/itens/'+data.id),c=(await getDoc(r)).data();
+  await updateDoc(r,{pago:true});
+  return setDoc(ref('avisos/'+c.de+'/itens/'+data.id),{pago:true,de:me});
+ }
+ if(path==='charge'){
+  const b=writeBatch(fs),{op,para,id,value}=data;
+  const c=ref('cobrancas/'+para+'/itens/'+id),env=ref('data/users/'+me+'/lists/enviadas/'+id),av=ref('avisos/'+me+'/itens/'+id);
+  if(op==='create'){b.set(c,{...value,de:me});b.set(env,{...value,para})}
+  if(op==='confirm'){b.update(c,{pago:true,ok:true});b.update(env,{ok:true});b.delete(av)}
+  if(op==='delete'){b.delete(c);b.delete(env);b.delete(av)}
+  return b.commit();
+ }
+}
+async function api(path,data){try{return await firebaseApi(path,data)}catch(e){throw Error(erros[e.code]||e.message)}}
 const $=i=>document.getElementById(i),brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),soma=a=>a.reduce((s,i)=>s+i.v,0);
 let db,uid,owner=false,tab='Visão geral',M={},N={},G={},J={},K={},A={},S={},P={},C={};
 const d=new Date();$('mes').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const priv=()=>'data/users/'+uid;
-let csrf='';
-async function api(path,data){const r=await fetch('/api/'+path,{method:data?'POST':'GET',headers:data?{'Content-Type':'application/json','X-CSRF-Token':csrf}:{},body:data?JSON.stringify(data):undefined});if(!r.ok){let msg='Não foi possível concluir a operação.';try{msg=(await r.json()).error||msg}catch(e){}throw Error(msg)}return r.json()}
 async function w(path,v){try{
  if(path.startsWith('cobrancas/')){const parts=path.split('/');if(!v)await api('charge',{op:'delete',para:parts[1],id:parts[3]});else if(v.ok)await api('charge',{op:'confirm',para:parts[1],id:parts[3]});else await api('paid',{id:parts[3]});}
  else if(path.startsWith('avisos/')){} // paid endpoint already notifies the sender
@@ -168,11 +233,11 @@ on('fk',()=>cobrar($('kp').value,nid(),{desc:$('kd').value,v:+$('kv').value,mes:
 ['Passagem de avião','Visto','Gastos na Disney','Reserva de emergência','Carro'].forEach(n=>$('sug').append(btn('+ '+n,()=>{$('on').value=n;$('oa').focus()})));
 $('mes').onchange=()=>{$('purchaseMonth').value=$('mes').value;draw()};
 async function refresh(){if(!uid)return;const d=await api('snapshot');const collect=p=>Object.fromEntries(Object.entries(d).filter(([k])=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).map(([k,v])=>[k.slice(p.length+1),v]));N=collect('membros');M=collect('metas');G=collect('guardado');J=collect('conjunto');C=collect(priv());P=collect(priv()+'/lists/meses');S=collect(priv()+'/lists/enviadas');K=collect('cobrancas/'+uid+'/itens');A=collect('avisos/'+uid+'/itens');$('st').textContent='Olá, '+(N[uid]?.nome||'família')+'!';draw()}
-async function start(){const s=await api('session');csrf=s.csrf;uid=s.uid;owner=s.admin;db=!!uid;$('auth').hidden=!!uid;$('panel').hidden=!uid;$('account').hidden=!uid;$('st').textContent=uid?'Conectado':'Acesse sua conta ou use um convite.';if(uid)await refresh()}
+async function start(){const s=await api('session');uid=s.uid;owner=s.admin;db=!!uid;$('auth').hidden=!!uid;$('panel').hidden=!uid;$('account').hidden=!uid;$('st').textContent=uid?'Conectado':'Acesse sua conta ou use um convite.';if(uid)await refresh()}
 $('toggle').onclick=()=>{$('register').hidden=!$('register').hidden};
 async function authenticate(mode){try{await api('auth',{mode,email:$('email').value,password:$('password').value,nome:$('regname').value,invite:$('invite').value});$('password').value='';await start()}catch(e){$('authmsg').textContent=e.message}}
 $('login').onsubmit=e=>{e.preventDefault();authenticate('login')};$('signup').onclick=()=>authenticate('register');
 $('logout').onclick=async()=>{await api('logout',{});location.reload()};
 start().catch(e=>{$('st').textContent=e.message});
-setInterval(()=>{if(uid&&!document.hidden)refresh().catch(()=>{})},15000);
+setInterval(()=>{if(uid&&!document.hidden)refresh().catch(()=>{})},60000);
 </script></body></html>
