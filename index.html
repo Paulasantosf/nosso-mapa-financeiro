@@ -45,6 +45,7 @@ section,.c,.kpi,#nav{background:#fffaf0;border-color:#e1d5bc;box-shadow:0 4px 14
 </style></head><body><main>
 <header><div class="maptag">✦ Nosso mapa financeiro</div><h1>Painel da família</h1><div class="mu" id="st">Carregando…</div></header>
 <section id="auth"><h2>Entrar no mapa da família</h2><form id="login"><div class="f"><input id="email" type="email" required placeholder="E-mail" autocomplete="username"><input id="password" type="password" required minlength="8" placeholder="Senha" autocomplete="current-password"></div><div class="f"><button class="p">Entrar</button><button type="button" id="toggle">Primeiro acesso</button></div><div id="register" hidden><div class="f"><input id="regname" placeholder="Seu nome"><input id="invite" placeholder="Código de convite"></div><button type="button" id="signup" class="p">Criar conta</button></div></form><p id="authmsg" role="status"></p></section><div id="account" hidden><button id="logout">Sair da conta</button></div><div id="panel" hidden><form class="f" id="fn" hidden><input id="nome" required placeholder="Seu nome no painel" aria-label="Seu nome"><button class="p">Entrar</button></form>
+<section id="aviso" role="status" hidden></section><button type="button" id="ativar" hidden>Ativar notificações</button>
 <nav class="f" id="nav"></nav>
 <input type="month" id="mes" aria-label="Mês">
 <div id="privateSummary" hidden><div class="mu">Resumo pessoal · entradas e saldo</div><div class="kpis" id="res"></div></div>
@@ -70,7 +71,7 @@ section,.c,.kpi,#nav{background:#fffaf0;border-color:#e1d5bc;box-shadow:0 4px 14
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,updateDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,updateDoc,writeBatch,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 // Configuração do projeto
 const firebaseConfig = {
@@ -233,7 +234,30 @@ on('fk',()=>cobrar($('kp').value,nid(),{desc:$('kd').value,v:+$('kv').value,mes:
 ['Passagem de avião','Visto','Gastos na Disney','Reserva de emergência','Carro'].forEach(n=>$('sug').append(btn('+ '+n,()=>{$('on').value=n;$('oa').focus()})));
 $('mes').onchange=()=>{$('purchaseMonth').value=$('mes').value;draw()};
 async function refresh(){if(!uid)return;const d=await api('snapshot');const collect=p=>Object.fromEntries(Object.entries(d).filter(([k])=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).map(([k,v])=>[k.slice(p.length+1),v]));N=collect('membros');M=collect('metas');G=collect('guardado');J=collect('conjunto');C=collect(priv());P=collect(priv()+'/lists/meses');S=collect(priv()+'/lists/enviadas');K=collect('cobrancas/'+uid+'/itens');A=collect('avisos/'+uid+'/itens');$('st').textContent='Olá, '+(N[uid]?.nome||'família')+'!';draw()}
-async function start(){const s=await api('session');uid=s.uid;owner=s.admin;db=!!uid;$('auth').hidden=!!uid;$('panel').hidden=!uid;$('account').hidden=!uid;$('st').textContent=uid?'Conectado':'Acesse sua conta ou use um convite.';if(uid)await refresh()}
+async function start(){const s=await api('session');uid=s.uid;owner=s.admin;db=!!uid;$('auth').hidden=!!uid;$('panel').hidden=!uid;$('account').hidden=!uid;$('st').textContent=uid?'Conectado':'Acesse sua conta ou use um convite.';if(uid){await refresh();ouvir()}}
+let ouvindo=false,sw=null;
+function ouvir(){
+ if(ouvindo)return;ouvindo=true;
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>sw=r).catch(()=>{});
+ $('ativar').hidden=!('Notification' in window)||Notification.permission!=='default';
+ let primeira=true;
+ onSnapshot(collection(fs,'cobrancas/'+uid+'/itens'),async snap=>{
+  const novas=primeira?[]:snap.docChanges().filter(x=>x.type==='added').map(x=>x.doc.data());
+  primeira=false;
+  await refresh().catch(()=>{});
+  const abertas=snap.docs.map(x=>x.data()).filter(c=>!c.ok&&!c.pago);
+  $('aviso').hidden=!abertas.length;
+  $('aviso').replaceChildren(el('h2','Você tem '+abertas.length+(abertas.length===1?' cobrança pendente':' cobranças pendentes')),
+   ...abertas.map(c=>row((N[c.de]?.nome||'Alguém')+' · '+c.desc+' · '+brl(c.v),btn('Ver',()=>{tab='Minha aba';$('mes').value=c.mes;draw()}))));
+  novas.forEach(notificar);
+ });
+}
+function notificar(c){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const titulo='Nova cobrança',op={body:(N[c.de]?.nome||'Alguém')+': '+c.desc+' · '+brl(c.v)};
+ if(sw)sw.showNotification(titulo,op);else try{new Notification(titulo,op)}catch(e){}
+}
+$('ativar').onclick=async()=>{await Notification.requestPermission();$('ativar').hidden=true};
 $('toggle').onclick=()=>{$('register').hidden=!$('register').hidden};
 async function authenticate(mode){try{await api('auth',{mode,email:$('email').value,password:$('password').value,nome:$('regname').value,invite:$('invite').value});$('password').value='';await start()}catch(e){$('authmsg').textContent=e.message}}
 $('login').onsubmit=e=>{e.preventDefault();authenticate('login')};$('signup').onclick=()=>authenticate('register');
