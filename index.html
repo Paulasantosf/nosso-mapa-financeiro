@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Painel financeiro da família</title>
-<meta name="claude:search" content="Painel financeiro familiar em português com abas: metas de economia da família, contas da casa, área privada de gastos e dívidas de cada pessoa e envio de cobranças. Controle de orçamento doméstico compartilhado.">
+<meta name="description" content="Painel financeiro familiar em português com abas: metas de economia da família, contas da casa, área privada de gastos e dívidas de cada pessoa e envio de cobranças. Controle de orçamento doméstico compartilhado.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f3;--card:#fff;--tx:#17231d;--mu:#5d6b63;--ac:#17734f;--on:#fff;--ln:#d9e0da;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111714;--card:#19221d;--tx:#e8efea;--mu:#9bab9f;--ac:#5fd0a0;--on:#08281a;--ln:#2c3a32;color-scheme:dark}}
@@ -32,7 +32,7 @@ section,.c{border-radius:12px}button{font-weight:600}input,select,button{min-hei
 @media(max-width:600px){#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--ln);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}main{padding-bottom:90px}}
 
 header{padding:18px 0 6px}header h1{letter-spacing:-.04em;font-size:2rem}body{background:var(--bg)}main{padding:22px;gap:16px}section,.c{box-shadow:0 3px 12px #00000008}#nav{gap:6px;background:var(--card);padding:6px;border:1px solid var(--ln);border-radius:14px}#nav button{border:0;border-radius:9px}#res .kpi{border-top-width:3px}#overview{margin-top:12px}.baritem{margin:14px 0}.track{height:9px;border-radius:9px;background:var(--ln);overflow:hidden;margin-top:6px}.fill{height:100%;background:var(--ac);border-radius:9px}h2{font-size:1.15rem}input,select,button{border-radius:10px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}@media(max-width:700px){main{padding:12px 12px 100px}#nav{grid-auto-columns:minmax(0,1fr)}#nav button{font-size:.68rem;overflow-wrap:anywhere}header h1{font-size:1.5rem}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:1.1rem}}
-#authPanel{max-width:680px;margin:12px auto}#authPanel form{display:flex;flex-wrap:wrap}#authPanel input{min-width:180px}#authMessage{margin-top:8px;color:var(--mu)}#inviteResult{padding:10px;background:var(--bg);border-radius:10px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid var(--ln);margin:16px 0}
+
 /* Family travel-map theme */
 :root{--bg:#f7edda;--card:#fffaf0;--tx:#353d36;--mu:#68665a;--ac:#28796e;--on:#fff;--ln:#dfd5bf;color-scheme:light}
 body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='360' viewBox='0 0 480 360'%3E%3Cg fill='none' stroke='%23c6ae86' stroke-width='1.5' opacity='.55'%3E%3Cpath d='M-30 90 Q60 20 140 80 T300 100 T510 40 M-30 105 Q60 35 140 95 T300 115 T510 55 M-30 120 Q60 50 140 110 T300 130 T510 70'/%3E%3Cpath d='M-20 270 Q80 200 160 270 T320 260 T500 280 M-20 285 Q80 215 160 285 T320 275 T500 295'/%3E%3C/g%3E%3Cg fill='%2387a98b' opacity='.5'%3E%3Cpath d='M28 175l12-22 12 22h-8v10h-8v-10z M52 185l9-17 9 17h-6v8h-6v-8z M365 240l15-28 15 28h-10v12h-10v-12z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23b88459' stroke-width='3' stroke-dasharray='5 8' opacity='.45'%3E%3Cpath d='M-10 220 Q80 130 150 200 T290 180 T490 140'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
@@ -42,77 +42,147 @@ header:after{content:'';position:absolute;right:14px;top:8px;width:105px;height:
 section,.c,.kpi,#nav{background:#fffaf0;border-color:#e1d5bc;box-shadow:0 4px 14px #72512d12}section,.c{border-radius:18px}#nav{background:#f7e8ce}#nav button[aria-pressed=true],button.p{background:#28796e;color:white}h2{color:#245c53}.tot{background:#28796e;color:white}.kpi{border-top-color:#28796e}input,select,button{background:#fffaf0;color:#353d36;border-color:#d9c9aa}button:hover{filter:brightness(.96)}.maptag{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#896a45;font-weight:700;margin-bottom:5px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#f7edda;--card:#fffaf0;--tx:#353d36;--mu:#68665a;--ac:#28796e;--on:#fff;--ln:#dfd5bf;color-scheme:light}}
 @media(max-width:600px){header{padding:16px}header:after{width:64px;height:64px;opacity:.4}#nav{background:#f7e8ce}}
-
+.selo{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:#c62828;color:#fff;font-size:.75rem;line-height:20px}
 </style></head><body><main>
-<header><div class="maptag">✦ Nosso mapa financeiro</div><h1>Painel da família</h1><div class="mu" id="st">Conectando ao Firebase…</div><button type="button" id="logoutApp" hidden>Sair da conta</button></header>
-<section id="authPanel">
-  <h2 id="authTitle">Entrar no mapa da família</h2>
-  <p class="mu" id="authHint">Toda a família usa o mesmo e-mail e a mesma senha. Os dados deste painel serão compartilhados com todos que entrarem.</p>
-  <form class="f" id="loginForm"><input id="authEmail" type="email" autocomplete="username" required placeholder="E-mail compartilhado"><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Senha compartilhada"><button class="p">Entrar</button></form>
-  <form class="f" id="registerForm" hidden><input id="newEmail" type="email" autocomplete="email" required placeholder="E-mail da família"><input id="newPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="Crie uma senha (mín. 6 caracteres)"><button class="p">Criar acesso da família</button></form>
-  <div class="f"><button type="button" id="showRegister">Primeiro acesso? Criar conta da família</button><button type="button" id="showLogin" hidden>Já temos uma conta</button></div>
-  <div id="familySetup" hidden>
-    <hr><h2>Configure o mapa da família</h2><p class="mu">Esta configuração é feita uma única vez. Depois, todos entram usando o mesmo e-mail e senha.</p>
-    <form class="f" id="createFamily"><input id="familyName" required placeholder="Nome da família"><button class="p">Criar nosso mapa</button></form>
-    <div id="inviteResult" class="mu" aria-live="polite"></div>
-    <button type="button" id="logoutSetup">Sair</button>
-  </div>
-  <div id="authMessage" class="mu" role="status" aria-live="polite"></div>
-</section>
-<div id="app" hidden>
-<form class="f" id="fn" hidden><input id="nome" required placeholder="Seu nome no painel" aria-label="Seu nome"><button class="p">Entrar</button></form>
+<header><div class="maptag">✦ Nosso mapa financeiro</div><h1>Painel da família</h1><div class="mu" id="st">Carregando…</div></header>
+<section id="auth"><h2>Entrar no mapa da família</h2><form id="login"><div class="f"><input id="email" type="email" required placeholder="E-mail" autocomplete="username"><input id="password" type="password" required minlength="8" placeholder="Senha" autocomplete="current-password"></div><div class="f"><button class="p">Entrar</button><button type="button" id="toggle">Primeiro acesso</button></div><div id="register" hidden><div class="f"><input id="regname" placeholder="Seu nome"><input id="invite" placeholder="Código de convite"></div><button type="button" id="signup" class="p">Criar conta</button></div></form><p id="authmsg" role="status"></p></section><div id="account" hidden><button id="logout">Sair da conta</button></div><div id="panel" hidden><form class="f" id="fn" hidden><input id="nome" required placeholder="Seu nome no painel" aria-label="Seu nome"><button class="p">Entrar</button></form>
+<section id="aviso" role="status" hidden></section>
 <nav class="f" id="nav"></nav>
 <input type="month" id="mes" aria-label="Mês">
-<div class="mu">Resumo financeiro compartilhado · todos que entrarem verão os mesmos dados</div><div class="kpis" id="res"></div>
+<div id="privateSummary" hidden><div class="mu">Resumo pessoal · entradas e saldo</div><div class="kpis" id="res"></div></div>
 
-<div data-t="Visão geral"><section><h2>Resumo da casa</h2><div id="overview"></div></section><section><h2>Distribuição das contas da casa</h2><div id="bars"></div></section></div>
+<div data-t="Visão geral"><section><h2>Metas da família</h2><div id="gm"></div></section><section><h2>Resumo da casa</h2><div id="overview"></div></section><section><h2>Distribuição das contas da casa</h2><div id="bars"></div></section></div>
 <div data-t="Metas"><div id="metas"></div>
-<form class="f" id="fo" hidden><input id="on" required placeholder="Novo objetivo" aria-label="Objetivo"><input id="oa" type="number" min="1" required placeholder="Valor da meta" aria-label="Meta"><button class="p">Criar</button></form><div class="f" id="sug"></div></div>
+<form class="f" id="fo" hidden><input id="on" required placeholder="Novo objetivo" aria-label="Objetivo"><input type="text" inputmode="decimal" id="oa" required placeholder="Valor da meta" aria-label="Meta"><select id="om" required aria-label="Tipo de meta"><option value="">Pessoal ou família?</option><option value="pessoal">Meta pessoal (só minha)</option><option value="familia">Meta da família</option></select><button class="p">Criar</button></form><div class="f" id="sug"></div></div>
 
-<div data-t="Contas da casa"><section><div class="mu">Todos da família veem.</div><div id="casa"></div><p class="mu">Informe o número de pessoas na divisão. Para contas individuais, deixe 1.</p>
-<form class="f" id="fj"><input id="jd" required placeholder="Conta (aluguel, gás…)" aria-label="Conta"><input id="jv" type="number" step="0.01" min="0.01" required placeholder="Valor" aria-label="Valor"><input id="jn" type="number" min="1" max="100" step="1" value="1" required placeholder="Nº de pessoas" aria-label="Número de pessoas na divisão" style="width:110px"><button class="p">Adicionar</button></form></section></div>
+<div data-t="Contas da casa"><section><div class="mu">Compartilhado com a família · contas da casa</div><div id="casa"></div>
+<form class="f" id="fj"><input id="jd" required placeholder="Conta (aluguel, gás…)" aria-label="Conta"><input type="text" inputmode="decimal" id="jv" required placeholder="Valor" aria-label="Valor"><label>Dividir entre <input id="jn" type="number" min="1" max="20" step="1" value="1" required style="width:5em"> pessoa(s)</label><select id="jr" aria-label="Responsável"></select><button class="p">Adicionar</button></form></section><section><h2>Total por pessoa</h2><div id="porpessoa"></div></section></div>
 
-<div data-t="Financeiro da família"><section><div class="mu">Movimentações, gastos, entradas e cartões compartilhados com toda a família.</div><div id="rec" hidden></div><div id="mr"></div>
-<form class="f" id="fp"><input id="pn" required placeholder="Gasto, dívida ou entrada" aria-label="Descrição"><input id="pv" type="number" step="0.01" min="0.01" required placeholder="Valor" aria-label="Valor"><select id="pt" aria-label="Tipo"><option value="saidas">Gasto ou dívida</option><option value="entradas">Entrada</option></select><button class="p">Adicionar</button></form></section>
-<section><h2>Compras e parcelas dos cartões</h2><div id="lc"></div>
-<form class="f" id="fc"><select id="cs" aria-label="Quem comprou"></select><input id="cp" placeholder="Nome, se não usa o painel" aria-label="Nome de fora"><input id="cd" required placeholder="Compra" aria-label="Compra"><input id="cv" type="number" step="0.01" min="0.01" required placeholder="Valor total" aria-label="Valor total"><input id="cn" type="number" min="1" max="48" required placeholder="Nº de parcelas" aria-label="Parcelas"><button class="p">Lançar</button></form></section></div>
+<div data-t="Minha aba"><section><div class="mu">Área pessoal · entradas, gastos e saldo. A privacidade depende das regras de acesso do servidor. Cobranças são compartilhadas com quem cobra.</div><h2>Cobranças para mim</h2><div id="rec"></div><div id="mr"></div>
+<form class="f" id="fp"><input id="pn" required placeholder="Gasto, dívida ou entrada" aria-label="Descrição"><input type="text" inputmode="decimal" id="pv" required placeholder="Valor" aria-label="Valor"><select id="pt" aria-label="Tipo"><option value="saidas">Gasto ou dívida</option><option value="entradas">Entrada</option></select><button class="p">Adicionar</button></form></section>
+<section><h2>Compras no meu cartão</h2><div id="lc"></div>
+<form class="f" id="fc"><select id="cs" aria-label="Quem comprou"></select><input id="cp" placeholder="Nome, se não usa o painel" aria-label="Nome de fora"><input id="cd" required placeholder="Compra" aria-label="Compra"><input type="text" inputmode="decimal" id="cv" required placeholder="Valor total" aria-label="Valor total"><input id="cn" type="number" min="1" max="48" required placeholder="Nº de parcelas" aria-label="Parcelas"><button class="p">Lançar</button></form></section></div>
 
-<div data-t="Cobrar" hidden><section><h2>Nova cobrança</h2><form class="f" id="fk"><select id="kp" required aria-label="Pessoa"></select><input id="kd" required placeholder="Ex.: Aluguel" aria-label="Descrição"><input id="kv" type="number" step="0.01" min="0.01" required placeholder="Valor" aria-label="Valor"><button class="p">Cobrar</button></form><div id="env"></div></section></div>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script>
+<div data-t="Cartões" hidden><section><h2>Cartões e parcelamentos</h2><p class="mu">Área pessoal: cartões e parcelas ficam no seu cadastro. A privacidade depende das regras de acesso do servidor. Cobranças enviadas são visíveis ao destinatário.</p><div id="cardSummary"></div></section>
+<section><h2>Meus cartões</h2><div id="cardList"></div><form class="f" id="cardForm"><input id="cardName" required placeholder="Nome do cartão (ex.: Nubank)" aria-label="Nome do cartão"><button class="p">Cadastrar cartão</button></form></section>
+<section><h2>Nova compra parcelada</h2><form class="f" id="purchaseForm"><select id="cardSelect" required aria-label="Cartão"></select><input id="purchaseDesc" required placeholder="Descrição da compra" aria-label="Descrição"><input type="text" inputmode="decimal" id="purchaseTotal" required placeholder="Valor total" aria-label="Valor total"><input id="purchaseN" type="number" min="1" max="48" required placeholder="Nº de parcelas" aria-label="Número de parcelas"><label>Primeira fatura <input id="purchaseMonth" type="month" required aria-label="Mês da primeira fatura"></label><button class="p">Cadastrar compra</button></form></section>
+<section><h2>Compras e parcelas</h2><div id="purchaseList"></div></section><section><h2>Previsão das próximas faturas</h2><div id="forecast"></div></section></div>
+<div data-t="Cobrar"><section><h2>Nova cobrança</h2><form class="f" id="fk"><select id="kp" required aria-label="Pessoa"></select><input id="kd" required placeholder="Ex.: Aluguel" aria-label="Descrição"><input type="text" inputmode="decimal" id="kv" required placeholder="Valor" aria-label="Valor"><button class="p">Cobrar</button></form><div id="env"></div></section></div>
+</div></main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,updateDoc,writeBatch,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+// Configuração do projeto
+const firebaseConfig = {
+  apiKey: "AIzaSyBvdf7WhtLEPDy4SB8I1bjGJbcQ0VNCijk",
+  authDomain: "nosso-mapa-financeiro.firebaseapp.com",
+  projectId: "nosso-mapa-financeiro",
+  storageBucket: "nosso-mapa-financeiro.firebasestorage.app",
+  messagingSenderId: "616562980503",
+  appId: "1:616562980503:web:eb255cdbe740a7f4bc5bd2"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
+const ref=p=>doc(fs,p);
+const erros={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/email-already-in-use':'Este e-mail já tem conta.','auth/weak-password':'Senha muito fraca.','auth/invalid-email':'E-mail inválido.','auth/too-many-requests':'Muitas tentativas. Aguarde um pouco.','permission-denied':'Sem permissão. Confira as regras do Firestore.'};
+
+async function firebaseApi(path,data){
+ const u=auth.currentUser,me=u&&u.uid;
+ if(path==='session'){
+  await auth.authStateReady();
+  const x=auth.currentUser;
+  if(!x||!(await getDoc(ref('membros/'+x.uid))).exists())return {uid:null,admin:false};
+  return {uid:x.uid,admin:(await getDoc(ref('admins/'+x.uid))).exists()};
+ }
+ if(path==='auth'){
+  const {mode,email,password}=data;
+  if(mode==='login'){
+   const c=await signInWithEmailAndPassword(auth,email,password);
+   if(!(await getDoc(ref('membros/'+c.user.uid))).exists()){await signOut(auth);throw Error('Cadastro incompleto. Use "Primeiro acesso".')}
+   return;
+  }
+  const nome=data.nome.trim(),convite=data.invite.trim();
+  if(!nome||!convite||password.length<8)throw Error('Preencha nome, código e uma senha com 8 caracteres ou mais.');
+  let c;
+  try{c=await createUserWithEmailAndPassword(auth,email,password)}
+  catch(e){if(e.code!=='auth/email-already-in-use')throw e;c=await signInWithEmailAndPassword(auth,email,password)}
+  const m=ref('membros/'+c.user.uid);
+  if((await getDoc(m)).exists())return;
+  try{await setDoc(m,{nome,convite})}
+  catch(e){await signOut(auth);throw e.code==='permission-denied'?Error('Código de convite incorreto.'):e}
+  return;
+ }
+ if(path==='logout')return signOut(auth);
+ if(path==='snapshot'){
+  const mine='data/users/'+me;
+  const cols=['membros','metas','guardado','conjunto',mine,mine+'/lists/meses',mine+'/lists/enviadas',mine+'/lists/metas','cobrancas/'+me+'/itens','avisos/'+me+'/itens'];
+  const out={};
+  await Promise.all(cols.map(async p=>(await getDocs(collection(fs,p))).forEach(d=>out[p+'/'+d.id]=d.data())));
+  return out;
+ }
+ if(path==='write')return data.value?setDoc(ref(data.path),JSON.parse(JSON.stringify(data.value))):deleteDoc(ref(data.path));
+ if(path==='paid'){
+  const r=ref('cobrancas/'+me+'/itens/'+data.id),c=(await getDoc(r)).data();
+  await updateDoc(r,{pago:true});
+  return setDoc(ref('avisos/'+c.de+'/itens/'+data.id),{pago:true,de:me});
+ }
+ if(path==='charge'){
+  const b=writeBatch(fs),{op,para,id,value}=data;
+  const c=ref('cobrancas/'+para+'/itens/'+id),env=ref('data/users/'+me+'/lists/enviadas/'+id),av=ref('avisos/'+me+'/itens/'+id);
+  if(op==='create'){b.set(c,{...value,de:me});b.set(env,{...value,para})}
+  if(op==='confirm'){b.update(c,{pago:true,ok:true});b.update(env,{ok:true});b.delete(av)}
+  if(op==='delete'){b.delete(c);b.delete(env);b.delete(av)}
+  return b.commit();
+ }
+}
+async function api(path,data){try{return await firebaseApi(path,data)}catch(e){throw Error(erros[e.code]||e.message)}}
 const $=i=>document.getElementById(i),brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),soma=a=>a.reduce((s,i)=>s+i.v,0);
-let db,uid,owner=false,tab='Visão geral',M={},N={},G={},J={},K={},A={},S={},P={},C={};
+let db,uid,owner=false,tab='Visão geral',M={},Q={},N={},G={},J={},K={},A={},S={},P={},C={};
 const d=new Date();$('mes').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-const priv=()=>'users/'+uid;
-let familyId='';
-const familyPath=p=>'families/'+familyId+'/'+p;
-async function w(path,v){try{const r=db.doc(familyPath(path));if(v)await r.set(v);else await r.delete();return true}catch(e){$('st').textContent='Não foi possível salvar. Peça permissão para interagir no painel.';return false}}
+const priv=()=>'data/users/'+uid;
+async function w(path,v){try{
+ if(path.startsWith('cobrancas/')){const parts=path.split('/');if(!v)await api('charge',{op:'delete',para:parts[1],id:parts[3]});else if(v.ok)await api('charge',{op:'confirm',para:parts[1],id:parts[3]});else await api('paid',{id:parts[3]});}
+ else if(path.startsWith('avisos/')){} // paid endpoint already notifies the sender
+ else if(path.startsWith(priv()+'/lists/enviadas/') && v && v.ok){} // confirmed atomically
+ else if(path.startsWith(priv()+'/lists/enviadas/') && !v){} // deleted atomically
+ else await api('write',{path,value:v||null});
+ await refresh();return true
+ }catch(e){$('st').textContent=e.message;return false}}
 function btn(t,f){const b=el('button',t);b.type='button';b.onclick=f;return b}
 function del(f){const b=btn('Excluir',()=>{if(b.dataset.ok)f();else{b.dataset.ok=1;b.textContent='Confirmar?'}});return b}
+function num(t){t=String(t).replace(/[R$\s]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return /^-?\d+(\.\d+)?$/.test(t)?Math.round(t*100)/100:NaN}
+document.addEventListener('submit',e=>{for(const i of e.target.querySelectorAll('input[inputmode=decimal]')){const v=num(i.value),ok=i.placeholder.startsWith('Quanto')?!isNaN(v):v>0;i.setCustomValidity(ok?'':'Digite um valor, ex.: 3.694,74');if(!ok){e.preventDefault();e.stopImmediatePropagation();i.reportValidity();return}}},true);
+document.addEventListener('input',e=>e.target.setCustomValidity?.(''));
 function row(text,...acts){const r=el('div',null,'r'),s=el('span');s.append(...acts.filter(Boolean));r.append(typeof text==='string'?el('span',text):text,s);return r}
 function check(text,on,f){const l=el('label'),c=el('input');c.type='checkbox';c.checked=!!on;c.onchange=()=>f(c.checked);l.append(c,text);return l}
 function opts(s,first){const q=s.value;s.replaceChildren(new Option(first,''),...Object.entries(N).filter(([k])=>k!==uid).map(([k,v])=>new Option(v.nome,k)));s.value=N[q]?q:''}
 const doMes=()=>P[$('mes').value]||{entradas:[],saidas:[]};
 const salvaMes=v=>w(priv()+'/lists/meses/'+$('mes').value,v);
 const cp_=(p,id)=>'cobrancas/'+p+'/itens/'+id;
-async function cobrar(p,id,c){return await w(cp_(p,id),{de:uid,desc:c.desc,v:c.v,mes:c.mes,pago:false})&&w(priv()+'/lists/enviadas/'+id,{para:p,desc:c.desc,v:c.v,mes:c.mes,ok:false})}
+async function cobrar(p,id,c){try{await api('charge',{op:'create',para:p,id,value:c});await refresh();return true}catch(e){$('st').textContent=e.message;return false}}
 function draw(){
  const mes=$('mes').value;
+ $('privateSummary').hidden=tab!=='Minha aba';
  document.querySelectorAll('[data-t]').forEach(x=>x.hidden=x.dataset.t!==tab);
- $('nav').replaceChildren(...['Visão geral','Metas','Contas da casa','Financeiro da família'].map(t=>{const b=btn(t,()=>{tab=t;draw()});b.setAttribute('aria-pressed',t===tab);return b}));
- $('mes').hidden=false;$('fn').hidden=true;$('fo').hidden=$('sug').hidden=!owner;
+ $('nav').replaceChildren(...['Visão geral','Metas','Contas da casa','Minha aba','Cartões','Cobrar'].map(t=>{const b=btn(t,()=>{tab=t;draw()});b.setAttribute('aria-pressed',t===tab);const n=t==='Minha aba'?Object.values(K).filter(c=>!c.ok&&!c.pago).length:t==='Cobrar'?Object.keys(A).filter(id=>S[id]&&!S[id].ok).length:0;if(n){const q=el('span',n,'selo');q.setAttribute('aria-label',n+' pendente(s)');b.append(q)}return b}));
+ $('mes').hidden=false;$('fn').hidden=!uid||!!N[uid];$('fo').hidden=$('sug').hidden=!N[uid];
  $('metas').replaceChildren(...Object.entries(M).map(([id,m])=>{const c=el('div',null,'c'),vals=Object.entries(G).map(([u,g])=>[u,g.v[id]||0]).filter(x=>x[1]),t=vals.reduce((s,x)=>s+x[1],0),p=el('progress');
   p.max=m.alvo;p.value=t;c.append(row(el('strong',m.nome),owner&&del(()=>w('metas/'+id))),p,el('div',brl(t)+' de '+brl(m.alvo)+' · falta '+brl(Math.max(0,m.alvo-t)),'mu'));
   vals.forEach(([u,v])=>c.append(row((N[u]||{}).nome||'Alguém',el('span',brl(v)))));
-  const f=el('form',null,'f'),i=el('input'),b=el('button','Guardei');i.type='number';i.step='0.01';i.required=true;i.placeholder='Quanto guardei (negativo retira)';f.append(i,b);
-  f.onsubmit=e=>{e.preventDefault();if(!N[uid])return;const v=(G[uid]||{}).v||{};w('guardado/'+uid,{v:{...v,[id]:Math.max(0,Math.round(((v[id]||0)+ +i.value)*100)/100)}})};c.append(f);return c}));
- if(!Object.keys(M).length)$('metas').append(el('p','Ainda não há objetivos.','mu'));
- else{const alvo=Object.values(M).reduce((s,x)=>s+x.alvo,0),tem=Object.values(G).reduce((s,g)=>s+Object.keys(M).reduce((a,k)=>a+(g.v[k]||0),0),0),h=el('div',null,'tot');
+  const f=el('form',null,'f'),i=el('input'),b=el('button','Guardei');i.type='text';i.inputMode='decimal';i.required=true;i.placeholder='Quanto guardei (negativo retira)';f.append(i,b);
+  f.onsubmit=e=>{e.preventDefault();if(!N[uid])return;const v=(G[uid]||{}).v||{};w('guardado/'+uid,{v:{...v,[id]:Math.max(0,Math.round(((v[id]||0)+num(i.value))*100)/100)}})};c.append(f);return c}));
+ if(!Object.keys(M).length&&!Object.keys(Q).length)$('metas').append(el('p','Ainda não há objetivos.','mu'));
+ if(Object.keys(M).length){const alvo=Object.values(M).reduce((s,x)=>s+x.alvo,0),tem=Object.values(G).reduce((s,g)=>s+Object.keys(M).reduce((a,k)=>a+(g.v[k]||0),0),0),h=el('div',null,'tot');
   h.append(el('div','A família já guardou'),el('div',brl(tem),'big'),el('div',Math.floor(tem/alvo*100)+'% de '+brl(alvo)));$('metas').prepend(h)}
+ Object.entries(Q).forEach(([id,m])=>{const path=priv()+'/lists/metas/'+id,c=el('div',null,'c'),t=m.guardado||0,p=el('progress'),f=el('form',null,'f'),i=el('input');
+  p.max=m.alvo;p.value=t;i.type='text';i.inputMode='decimal';i.required=true;i.placeholder='Quanto guardei (negativo retira)';f.append(i,el('button','Guardei'));
+  f.onsubmit=e=>{e.preventDefault();w(path,{...m,guardado:Math.max(0,Math.round((t+num(i.value))*100)/100)})};
+  c.append(row(el('strong',m.nome+' (pessoal)'),del(()=>w(path))),p,el('div',brl(t)+' de '+brl(m.alvo)+' · falta '+brl(Math.max(0,m.alvo-t)),'mu'),f);$('metas').append(c)});
+ $('gm').replaceChildren(...Object.entries(M).map(([id,m])=>{const t=Object.values(G).reduce((s,g)=>s+(g.v[id]||0),0),box=el('div',null,'baritem'),p=el('progress');p.max=m.alvo;p.value=t;box.append(el('div',m.nome+' · '+brl(t)+' de '+brl(m.alvo)),p);return box}));
+ if(!Object.keys(M).length)$('gm').append(el('p','Nenhuma meta da família ainda.','mu'));
  const [ay,am]=mes.split('-').map(Number),ad=new Date(ay,am-2,1),ant=ad.getFullYear()+'-'+String(ad.getMonth()+1).padStart(2,'0');
  const J1=Object.entries(J).filter(x=>x[1].mes===mes);
  const totalCasa=soma(J1.map(x=>x[1])), pagoCasa=soma(J1.filter(x=>x[1].pago).map(x=>x[1]));
@@ -123,132 +193,90 @@ function draw(){
  if(!J1.length)$('bars').append(el('p','Nenhuma conta da casa neste mês.','mu'));
  J1.slice().sort((a,b)=>b[1].v-a[1].v).forEach(([id,j])=>{const item=el('div',null,'baritem'),label=el('div',j.desc+' · '+brl(j.v)+(j.pago?' · pago':' · pendente')),track=el('div',null,'track'),fill=el('div',null,'fill');fill.style.width=(totalCasa?j.v/totalCasa*100:0)+'%';track.append(fill);item.append(label,track);$('bars').append(item)});
 
- $('casa').replaceChildren(el('div',brl(soma(J1.map(x=>x[1]))),'big'));
- J1.forEach(([id,j])=>{
-  const n=Number.isInteger(j.divisao)&&j.divisao>0?j.divisao:(j.desc.trim().toLowerCase()==='aluguel'?4:1);
-  const item=el('div',null,'c');
-  item.append(row(check(j.desc+' · '+brl(j.v),j.pago,v=>w('conjunto/'+id,{...j,pago:v})),btn('Editar divisão',()=>{
-   const campo=el('input');campo.type='number';campo.min=1;campo.max=100;campo.step=1;campo.value=n;campo.setAttribute('aria-label','Pessoas na divisão');
-   const salvar=btn('Salvar',async()=>{if(campo.reportValidity()&&campo.value)await w('conjunto/'+id,{...j,divisao:+campo.value})});
-   item.append(campo,salvar);
-  }),del(()=>w('conjunto/'+id))));
-  item.append(el('div',n>1?'Dividido por '+n+' · '+brl(j.v/n)+' por pessoa':'Conta individual · '+brl(j.v),'mu'));$('casa').append(item);
- });
+ const pessoas=()=>[new Option('Responsável',''),...Object.entries(N).map(([id,p])=>new Option(p.nome,id))];
+ const jr=$('jr').value;$('jr').replaceChildren(...pessoas());$('jr').value=jr;
+ $('casa').replaceChildren(el('div',brl(soma(J1.map(x=>x[1]))),'big'),...J1.map(([id,j])=>{
+  const path='conjunto/'+id,n=j.n||1,box=el('div',null,'c'),f=el('div',null,'f'),l=el('label','Dividir entre '),i=el('input'),sel=el('select');
+  i.type='number';i.min=1;i.max=20;i.value=n;i.style.width='5em';i.onchange=()=>w(path,{...j,n:Math.max(1,Math.round(+i.value)||1)});l.append(i,' pessoa(s)');f.append(l);
+  if(n===1){sel.setAttribute('aria-label','Responsável');sel.append(...pessoas());sel.value=j.resp||'';sel.onchange=()=>w(path,{...j,resp:sel.value});f.append(sel)}
+  else f.append(el('strong',brl(j.v/n)+' por pessoa'));
+  box.append(row(check(j.desc+' · '+brl(j.v),j.pago,v=>w(path,{...j,pago:v})),del(()=>w(path))),f);return box}));
+ const parte=J1.reduce((t,[,j])=>t+(j.n>1?j.v/j.n:0),0),linhas=Object.entries(N).map(([id,p])=>{
+  const so=soma(J1.map(x=>x[1]).filter(j=>(j.n||1)===1&&j.resp===id));
+  return row(p.nome+' (divididas '+brl(parte)+' + individuais '+brl(so)+')',el('strong',brl(parte+so)))});
+ const semDono=soma(J1.map(x=>x[1]).filter(j=>(j.n||1)===1&&!N[j.resp]));
+ if(semDono)linhas.push(row('Sem responsável',el('strong',brl(semDono))));
+ const qtd=Object.keys(N).length;
+ if(J1.some(([,j])=>j.n>1&&j.n!==qtd))linhas.push(el('p','Atenção: há '+qtd+' pessoa(s) cadastrada(s), diferente do número usado na divisão.','mu'));
+ $('porpessoa').replaceChildren(...linhas);
  const Ja=Object.values(J).filter(x=>x.mes===ant);
  if(!J1.length&&Ja.length)$('casa').append(btn('Repetir contas do mês anterior',function(){this.disabled=true;Ja.forEach((x,i)=>w('conjunto/'+nid()+i,{...x,mes,pago:false}))}));
+ drawCards(mes);
  const meus=Object.entries(K).filter(x=>x[1].mes===mes);
- $('rec').replaceChildren(...meus.map(([id,c])=>row(((N[c.de]||{}).nome||'Alguém')+' · '+c.desc+' · '+brl(c.v),c.ok?el('span','pago ✓'):c.pago?el('span','aguardando confirmação'):btn('Já paguei',async()=>{await w(cp_(uid,id),{...c,pago:true})&&w('avisos/'+c.de+'/itens/'+id,{pago:true,de:uid})}))));
+ $('rec').replaceChildren(...meus.map(([id,c])=>row(((N[c.de]||{}).nome||'Alguém')+' · '+c.desc+' · '+brl(c.v),c.ok?el('span','pago ✓'):c.pago?el('span','aguardando confirmação'):btn('Já paguei',async()=>{await w(cp_(uid,id),{...c,pago:true})&&w('avisos/'+c.de+'/itens/'+id,{pago:true})}))));
  if(!meus.length)$('rec').append(el('p','Nada neste mês.','mu'));
- const m=doMes(),e=soma(m.entradas),sc=soma(meus.map(x=>x[1])),s=soma(m.saidas)+sc;
- $('mr').replaceChildren(el('div','Saldo: '+brl(e-s),'big'),el('div','Entradas '+brl(e)+' · Saídas '+brl(s)+' (cobranças '+brl(sc)+') · Falta pagar '+brl(soma(m.saidas.filter(i=>!i.ok))+soma(meus.map(x=>x[1]).filter(c=>!c.ok&&!c.pago))),'mu'));
+ const m=doMes(),recebido=soma(Object.values(S).filter(c=>c.ok&&c.mes===mes)),e=soma(m.entradas)+recebido,sc=soma(meus.map(x=>x[1])),s=soma(m.saidas)+sc;
+ $('mr').replaceChildren(el('div','Saldo: '+brl(e-s),'big'),el('div','Entradas '+brl(e)+' (cobranças recebidas '+brl(recebido)+') · Saídas '+brl(s)+' (cobranças '+brl(sc)+') · Falta pagar '+brl(soma(m.saidas.filter(i=>!i.ok))+soma(meus.map(x=>x[1]).filter(c=>!c.ok&&!c.pago))),'mu'));
  const falta=soma(m.saidas.filter(i=>!i.ok))+soma(meus.map(x=>x[1]).filter(c=>!c.ok&&!c.pago));
  $('res').replaceChildren(...[['Entradas do mês',e,''],['Saídas do mês',s,''],['Saldo',e-s,e<s?'ruim':''],['Falta pagar',falta,falta?'alerta':''],['A receber (total)',rec0(),'']].map(([t,v,k])=>{const x=el('div',t,'kpi '+k);x.append(el('b',brl(v)));return x}));
  [['entradas','Entradas'],['saidas','Gastos e dívidas']].forEach(([t,n])=>{$('mr').append(el('h2',n));m[t].forEach((i,x)=>$('mr').append(row(t==='saidas'?check(i.n+' · '+brl(i.v),i.ok,v=>salvaMes({...m,saidas:m.saidas.map((y,z)=>z===x?{...y,ok:v}:y)})):i.n+' · '+brl(i.v),del(()=>salvaMes({...m,[t]:m[t].filter((y,z)=>z!==x)})))))});
  const Pa=(P[ant]||{}).saidas||[];
  if(!m.saidas.length&&Pa.length)$('mr').append(btn('Repetir gastos do mês anterior',function(){this.disabled=true;salvaMes({...m,saidas:Pa.map(x=>({n:x.n,v:x.v}))})}));
  opts($('cs'),'Pessoa fora do painel');opts($('kp'),'Para quem?');
- $('lc').replaceChildren(...Object.entries(C).map(([id,c])=>{const cent=Math.round(c.valor*100),base=Math.round(cent/c.n),prox=c.pagas+1,v=(prox===c.n?cent-base*(c.n-1):base)/100,done=c.pagas>=c.n,cid=id+'-'+prox,sent=S[cid];
+ $('lc').replaceChildren(...Object.entries(C).filter(([id,c])=>!c.kind).map(([id,c])=>{const cent=Math.round(c.valor*100),base=Math.round(cent/c.n),prox=c.pagas+1,v=(prox===c.n?cent-base*(c.n-1):base)/100,done=c.pagas>=c.n,cid=id+'-'+prox,sent=S[cid];
   return row(((c.para&&N[c.para]?.nome)||c.pessoa)+' · '+c.desc+' · '+(done?'quitado':'parcela '+prox+'/'+c.n+' '+brl(v)),
    !done&&c.para&&(sent?el('span','enviada '):btn('Cobrar',()=>cobrar(c.para,cid,{desc:c.desc+' (cartão '+prox+'/'+c.n+')',v,mes:$('mes').value}))),
    !done&&btn('Recebi',()=>w(priv()+'/'+id,{...c,pagas:prox})),del(()=>w(priv()+'/'+id)))}));
- $('env').replaceChildren(el('h2','A receber (todos os meses): '+brl(rec0())),...Object.entries(S).filter(x=>x[1].mes===mes).map(([id,c])=>row(((N[c.para]||{}).nome||'?')+' · '+c.desc+' · '+brl(c.v)+(c.ok?' · pago ✓':A[id]?' · diz que pagou':' · pendente'),
+ $('env').replaceChildren(el('h2','A receber (todos os meses): '+brl(rec0())),...Object.entries(S).filter(x=>x[1].mes===mes||(A[x[0]]&&!x[1].ok)).map(([id,c])=>row(((N[c.para]||{}).nome||'?')+' · '+c.desc+' · '+brl(c.v)+(c.ok?' · pago ✓':A[id]?' · diz que pagou':' · pendente'),
   !c.ok&&btn('Confirmar pagamento',async()=>{await w(cp_(c.para,id),{de:uid,desc:c.desc,v:c.v,mes:c.mes,pago:true,ok:true})&&w(priv()+'/lists/enviadas/'+id,{...c,ok:true})}),
   del(async()=>{await w(cp_(c.para,id))&&w(priv()+'/lists/enviadas/'+id)}))));
+}
+function monthAdd(m,n){const [y,k]=m.split('-').map(Number);const d=new Date(y,k-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function installment(c,i){const cents=Math.round(c.valor*100),base=Math.floor(cents/c.n),extra=cents%c.n;return (base+(i<extra?1:0))/100}
+function partAt(c,mes){const [y,m]=mes.split('-').map(Number),[a,b]=c.inicio.split('-').map(Number),i=(y-a)*12+m-b;return i>=0&&i<c.n?{i,v:installment(c,i)}:null}
+function drawCards(mes){
+ const cards=Object.entries(C).filter(([id,c])=>c.kind==='card'), purchases=Object.entries(C).filter(([id,c])=>c.kind==='purchase');
+ const sel=$('cardSelect'),old=sel.value;sel.replaceChildren(new Option('Selecione o cartão',''),...cards.map(([id,c])=>new Option(c.nome,id)));if(cards.some(x=>x[0]===old))sel.value=old;
+ $('cardList').replaceChildren(...cards.map(([id,c])=>row(c.nome,del(()=>{if(purchases.some(x=>x[1].cartao===id)){$('st').textContent='Remova as compras deste cartão antes de excluí-lo.';return}w(priv()+'/'+id)}))));
+ if(!cards.length)$('cardList').append(el('p','Cadastre um cartão para começar.','mu'));
+ const active=purchases.map(([id,c])=>({id,c,p:partAt(c,mes)})).filter(x=>x.p&&!(x.c.pagas||[]).includes(x.p.i));
+ const total=active.reduce((s,x)=>s+x.p.v,0);$('cardSummary').replaceChildren(el('div','Parcelas em aberto no mês','mu'),el('div',brl(total),'big'));
+ $('purchaseList').replaceChildren(...purchases.map(([id,c])=>{const box=el('div',null,'c');box.append(row((C[c.cartao]?.nome||'Cartão')+' · '+c.desc+' · '+brl(c.valor),del(()=>w(priv()+'/'+id))));for(let i=0;i<c.n;i++){const paid=(c.pagas||[]).includes(i);box.append(row(check((i+1)+'/'+c.n+' · '+monthAdd(c.inicio,i)+' · '+brl(installment(c,i)),paid,async v=>{const a=new Set(c.pagas||[]);if(v)a.add(i);else a.delete(i);await w(priv()+'/'+id,{...c,pagas:[...a]})}))) }return box}));
+ if(!purchases.length)$('purchaseList').append(el('p','Nenhuma compra cadastrada.','mu'));
+ $('forecast').replaceChildren(...Array.from({length:12},(_,i)=>{const m=monthAdd(mes,i),v=purchases.reduce((s,[id,c])=>{const p=partAt(c,m);return s+(p&&!(c.pagas||[]).includes(p.i)?p.v:0)},0);return row(m,el('strong',brl(v)))}));
 }
 const rec0=()=>Object.values(S).filter(c=>!c.ok).reduce((s,c)=>s+c.v,0);
 function on(id,f){$(id).onsubmit=async e=>{e.preventDefault();if(db&&uid&&await f()!==false)e.target.reset()}}
 on('fn',()=>w('membros/'+uid,{nome:$('nome').value.trim()}));
-on('fo',()=>w('metas/'+nid(),{nome:$('on').value,alvo:+$('oa').value}));
-$('jd').addEventListener('input',()=>{if($('jd').value.trim().toLowerCase()==='aluguel')$('jn').value=4});
-on('fj',()=>w('conjunto/'+nid(),{desc:$('jd').value,v:+$('jv').value,divisao:+$('jn').value,mes:$('mes').value,pago:false}));
-on('fp',()=>{const m=doMes(),t=$('pt').value;return salvaMes({...m,[t]:[...m[t],{n:$('pn').value,v:+$('pv').value}]})});
-on('fc',()=>{const p=$('cs').value,n=p?N[p].nome:$('cp').value.trim();if(!n)return false;return w(priv()+'/'+nid(),{pessoa:n,para:p,desc:$('cd').value,valor:+$('cv').value,n:+$('cn').value,pagas:0})});
-on('fk',()=>cobrar($('kp').value,nid(),{desc:$('kd').value,v:+$('kv').value,mes:$('mes').value}));
+on('fo',()=>w(($('om').value==='familia'?'metas/':priv()+'/lists/metas/')+nid(),{nome:$('on').value,alvo:num($('oa').value)}));
+$('jd').oninput=()=>{if(/aluguel/i.test($('jd').value))$('jn').value=4};
+on('fj',()=>w('conjunto/'+nid(),{desc:$('jd').value,v:num($('jv').value),n:Math.max(1,Math.round(+$('jn').value)||1),resp:$('jr').value,mes:$('mes').value,pago:false}));
+on('fp',()=>{const m=doMes(),t=$('pt').value;return salvaMes({...m,[t]:[...m[t],{n:$('pn').value,v:num($('pv').value)}]})});
+on('fc',()=>{const p=$('cs').value,n=p?N[p].nome:$('cp').value.trim();if(!n)return false;return w(priv()+'/'+nid(),{pessoa:n,para:p,desc:$('cd').value,valor:num($('cv').value),n:+$('cn').value,pagas:0})});
+$('purchaseMonth').value=$('mes').value;
+on('cardForm',()=>w(priv()+'/'+nid(),{kind:'card',nome:$('cardName').value.trim()}));
+on('purchaseForm',()=>{const cartao=$('cardSelect').value;if(!C[cartao]||C[cartao].kind!=='card')return false;const valor=num($('purchaseTotal').value),n=+$('purchaseN').value;if(!Number.isInteger(n)||n<1||Math.round(valor*100)<n)return false;return w(priv()+'/'+nid(),{kind:'purchase',cartao,desc:$('purchaseDesc').value,valor,n,inicio:$('purchaseMonth').value,pagas:[]})});
+on('fk',()=>cobrar($('kp').value,nid(),{desc:$('kd').value,v:num($('kv').value),mes:$('mes').value}));
 ['Passagem de avião','Visto','Gastos na Disney','Reserva de emergência','Carro'].forEach(n=>$('sug').append(btn('+ '+n,()=>{$('on').value=n;$('oa').focus()})));
-$('mes').onchange=draw;draw();
-const firebaseConfig = {
-  apiKey: "AIzaSyBvdf7WhtLEPDy4SB8I1bjGJbcQ0VNCijk",
-  authDomain: "nosso-mapa-financeiro.firebaseapp.com",
-  projectId: "nosso-mapa-financeiro",
-  storageBucket: "nosso-mapa-financeiro.firebasestorage.app",
-  messagingSenderId: "616562980503",
-  appId: "1:616562980503:web:eb255cdbe740a7f4bc5bd2"
-};
-let auth;
-const authMsg = t => $('authMessage').textContent=t;
-function showAuthMode(register){
-  $('loginForm').hidden=register; $('registerForm').hidden=!register;
-  $('showRegister').hidden=register; $('showLogin').hidden=!register;
-  $('authTitle').textContent=register?'Criar acesso da família':'Entrar no mapa da família';
+$('mes').onchange=()=>{$('purchaseMonth').value=$('mes').value;draw()};
+async function refresh(){if(!uid)return;const d=await api('snapshot');const collect=p=>Object.fromEntries(Object.entries(d).filter(([k])=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).map(([k,v])=>[k.slice(p.length+1),v]));N=collect('membros');M=collect('metas');Q=collect(priv()+'/lists/metas');G=collect('guardado');J=collect('conjunto');C=collect(priv());P=collect(priv()+'/lists/meses');S=collect(priv()+'/lists/enviadas');K=collect('cobrancas/'+uid+'/itens');A=collect('avisos/'+uid+'/itens');$('st').textContent='Olá, '+(N[uid]?.nome||'família')+'!';draw()}
+async function start(){const s=await api('session');uid=s.uid;owner=s.admin;db=!!uid;$('auth').hidden=!!uid;$('panel').hidden=!uid;$('account').hidden=!uid;$('st').textContent=uid?'Conectado':'Acesse sua conta ou use um convite.';if(uid){await refresh();ouvir()}}
+let ouvindo=false;
+function ouvir(){
+ if(ouvindo)return;ouvindo=true;
+ onSnapshot(collection(fs,'avisos/'+uid+'/itens'),()=>refresh().catch(()=>{}));
+ onSnapshot(collection(fs,'cobrancas/'+uid+'/itens'),async snap=>{
+  await refresh().catch(()=>{});
+  const abertas=snap.docs.map(x=>x.data()).filter(c=>!c.ok&&!c.pago);
+  $('aviso').hidden=!abertas.length;
+  $('aviso').replaceChildren(el('h2','Você tem '+abertas.length+(abertas.length===1?' cobrança pendente':' cobranças pendentes')),
+   ...abertas.map(c=>row((N[c.de]?.nome||'Alguém')+' · '+c.desc+' · '+brl(c.v),btn('Ver',()=>{tab='Minha aba';$('mes').value=c.mes;draw()}))));
+ });
 }
-function showFamilySetup(show){
-  $('loginForm').hidden=true; $('registerForm').hidden=true;
-  $('showRegister').hidden=true; $('showLogin').hidden=true;
-  $('familySetup').hidden=!show;
-  $('authTitle').textContent=show?'Configure o mapa da família':'Entrar no mapa da família';
-}
-$('showRegister').onclick=()=>{authMsg('');showAuthMode(true)};
-$('showLogin').onclick=()=>{authMsg('');showAuthMode(false)};
-$('loginForm').onsubmit=async e=>{
-  e.preventDefault(); authMsg('Entrando…');
-  try{await auth.signInWithEmailAndPassword($('authEmail').value.trim(),$('authPassword').value)}
-  catch(err){authMsg(authError(err))}
-};
-$('registerForm').onsubmit=async e=>{
-  e.preventDefault(); authMsg('Criando o acesso compartilhado…');
-  try{await auth.createUserWithEmailAndPassword($('newEmail').value.trim(),$('newPassword').value)}
-  catch(err){authMsg(authError(err))}
-};
-$('logoutSetup').onclick=()=>auth.signOut();
-$('logoutApp').onclick=()=>auth.signOut();
-function authError(e){
-  const c=e.code||'';
-  return ({'auth/email-already-in-use':'Este e-mail já tem uma conta. Entre com ela.','auth/invalid-email':'Confira o formato do e-mail.','auth/weak-password':'A senha precisa ter pelo menos 6 caracteres.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/network-request-failed':'Falha de conexão. Tente novamente.'})[c]||'Não foi possível concluir. Confira os dados e tente novamente.';
-}
-$('createFamily').onsubmit=async e=>{
-  e.preventDefault(); const b=e.submitter; b.disabled=true; authMsg('Criando o espaço da família…');
-  try{
-    const ref=db.collection('families').doc(), id=ref.id;
-    await ref.set({name:$('familyName').value.trim(),ownerUid:uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-    await db.collection('profiles').doc(uid).set({familyId:id,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-    await ref.collection('members').doc(uid).set({nome:'Família',role:'admin',joinedAt:firebase.firestore.FieldValue.serverTimestamp()});
-    familyId=id; $('inviteResult').textContent='Mapa da família criado! Agora todos podem entrar usando o mesmo e-mail e senha.';
-    await startApp();
-  }catch(err){console.error(err);authMsg('Não foi possível criar o espaço. Confira se as regras novas do Firestore foram publicadas.');}
-  finally{b.disabled=false}
-};
-async function startApp(){
-  $('authPanel').hidden=true; $('app').hidden=false; $('logoutApp').hidden=false; $('st').textContent='Conectado ao mapa da família';
-  owner=true; tab='Visão geral';
-  const err=()=>{$('st').textContent='Parte dos dados não carregou. Confira a conexão e as regras do Firestore.'};
-  const col=(p,f)=>db.collection(familyPath(p)).onSnapshot(s=>{f(Object.fromEntries(s.docs.map(x=>[x.id,x.data()])));draw()},err);
-  col('members',v=>{N=v;owner=true});
-  col('metas',v=>M=v); col('guardado',v=>G=v); col('conjunto',v=>J=v);
-  col(priv(),v=>C=v); col(priv()+'/lists/meses',v=>P=v);
-  col('cobrancas/'+uid+'/itens',v=>K=v); col('avisos/'+uid+'/itens',v=>A=v); col(priv()+'/lists/enviadas',v=>S=v);
-  draw();
-}
-(async()=>{
-  try{
-    if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-    auth=firebase.auth(); db=firebase.firestore();
-    auth.onAuthStateChanged(async user=>{
-      uid=user?user.uid:null;
-      if(!user){
-        $('app').hidden=true; $('logoutApp').hidden=true; $('authPanel').hidden=false;
-        $('familySetup').hidden=true; showAuthMode(false); $('st').textContent='Entre com o e-mail e a senha compartilhados da família.'; return;
-      }
-      try{
-        const profile=await db.collection('profiles').doc(uid).get();
-        if(profile.exists && profile.data().familyId){
-          familyId=profile.data().familyId;
-          const family=await db.doc('families/'+familyId).get();
-          if(family.exists){await startApp();return;}
-        }
-      }catch(err){console.error(err);}
-      $('app').hidden=true; $('authPanel').hidden=false; showFamilySetup(true); $('st').textContent='';
-    });
-  }catch(e){console.error(e);$('st').textContent='Não foi possível iniciar o Firebase. Confira a configuração.';}
-})();
-</script>
-</div></main></body></html>
+$('toggle').onclick=()=>{$('register').hidden=!$('register').hidden};
+async function authenticate(mode){try{await api('auth',{mode,email:$('email').value,password:$('password').value,nome:$('regname').value,invite:$('invite').value});$('password').value='';await start()}catch(e){$('authmsg').textContent=e.message}}
+$('login').onsubmit=e=>{e.preventDefault();authenticate('login')};$('signup').onclick=()=>authenticate('register');
+$('logout').onclick=async()=>{await api('logout',{});location.reload()};
+start().catch(e=>{$('st').textContent=e.message});
+setInterval(()=>{if(uid&&!document.hidden)refresh().catch(()=>{})},60000);
+</script></body></html>
