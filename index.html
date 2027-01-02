@@ -54,6 +54,10 @@ body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/
 @media(max-width:700px){#nav{position:sticky;top:env(safe-area-inset-top,0px);bottom:auto;padding:6px;margin:0}main{padding-bottom:16px}}
 header #nav{position:relative;top:auto;z-index:1;margin:12px 0 0;box-shadow:none}
 @media(min-width:900px){header{display:grid;grid-template-columns:1fr auto;column-gap:20px;align-items:center}header>div{grid-column:1}header #nav{grid-column:2;grid-row:1/span 3;margin:0}header:after{display:none}}
+.fg{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding:8px 10px;border-radius:8px;background:#28796e;color:#fff;font-weight:700}
+.fi{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:56px;padding:6px 10px;border-bottom:1px solid var(--ln);overflow-wrap:anywhere}
+.fi b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.fi small{color:var(--mu)}.fi input{margin:0}
+.fi button{min-height:24px;padding:0 8px;margin-left:8px;font-size:.75rem}.fi:has(input:checked){opacity:.5}
 </style></head><body><main>
 <header><div class="maptag">✨ 2027: juntos rumo à Disney 2028 ✈️</div><h1>Painel da família 43 🏘️</h1><div class="mu" id="st">Carregando…</div><nav class="f" id="nav"></nav></header>
 <section id="auth"><h2>Entrar no mapa da família</h2><form id="login"><div class="f"><input id="email" type="email" required placeholder="E-mail" autocomplete="username"><input id="password" type="password" required minlength="8" placeholder="Senha" autocomplete="current-password"></div><div class="f"><button class="p">Entrar</button><button type="button" id="toggle">Primeiro acesso</button></div><div id="register" hidden><div class="f"><input id="regname" placeholder="Seu nome"><input id="invite" placeholder="Código de convite"></div><button type="button" id="signup" class="p">Criar conta</button></div></form><p id="authmsg" role="status"></p></section><div id="account" hidden><button id="logout">Sair da conta</button></div><div id="panel" hidden><form class="f" id="fn" hidden><input id="nome" required placeholder="Seu nome no painel" aria-label="Seu nome"><button class="p">Entrar</button></form>
@@ -70,13 +74,12 @@ header #nav{position:relative;top:auto;z-index:1;margin:12px 0 0;box-shadow:none
 
 <div data-t="Minha aba"><section><div class="mu">Área pessoal · entradas, gastos e saldo. A privacidade depende das regras de acesso do servidor. Cobranças são compartilhadas com quem cobra.</div><h2>Cobranças para mim</h2><div id="rec"></div><div id="mr"></div>
 <form class="f" id="fp"><input id="pn" required placeholder="Gasto, dívida ou entrada" aria-label="Descrição"><input type="text" inputmode="decimal" id="pv" required placeholder="Valor" aria-label="Valor"><select id="pt" aria-label="Tipo"><option value="saidas">Gasto ou dívida</option><option value="entradas">Entrada</option></select><button class="p">Adicionar</button></form></section>
-<section><h2>Fatura do cartão neste mês</h2><div id="fat"></div></section><section><h2>Compras no meu cartão</h2><div id="lc"></div>
-<form class="f" id="fc"><select id="cs" aria-label="Quem comprou"></select><input id="cp" placeholder="Nome, se não usa o painel" aria-label="Nome de fora"><select id="cc" required aria-label="Cartão"></select><label>Primeira fatura <input id="cm" type="month" required></label><input id="cd" required placeholder="Compra" aria-label="Compra"><input type="text" inputmode="decimal" id="cv" required placeholder="Valor total" aria-label="Valor total"><input id="cn" type="number" min="1" max="48" required placeholder="Nº de parcelas" aria-label="Parcelas"><button class="p">Lançar</button></form></section></div>
+<section><h2>Fatura do cartão neste mês</h2><div class="f"><select id="quem" aria-label="Filtrar por pessoa"></select></div><div id="fat"></div></section></div>
 
 <div data-t="Cartões" hidden><section><h2>Cartões e parcelamentos</h2><p class="mu">Área pessoal: cartões e parcelas ficam no seu cadastro. A privacidade depende das regras de acesso do servidor. Cobranças enviadas são visíveis ao destinatário.</p><div id="cardSummary"></div></section>
 <section><h2>Meus cartões</h2><div id="cardList"></div><form class="f" id="cardForm"><input id="cardName" required placeholder="Nome do cartão (ex.: Nubank)" aria-label="Nome do cartão"><button class="p">Cadastrar cartão</button></form></section>
-<section><h2>Nova compra parcelada</h2><form class="f" id="purchaseForm"><select id="cardSelect" required aria-label="Cartão"></select><input id="purchaseDesc" required placeholder="Descrição da compra" aria-label="Descrição"><input type="text" inputmode="decimal" id="purchaseTotal" required placeholder="Valor total" aria-label="Valor total"><input id="purchaseN" type="number" min="1" max="48" required placeholder="Nº de parcelas" aria-label="Número de parcelas"><label>Primeira fatura <input id="purchaseMonth" type="month" required aria-label="Mês da primeira fatura"></label><button class="p">Cadastrar compra</button></form></section>
-<section><h2>Compras e parcelas</h2><div id="purchaseList"></div></section><section><h2>Previsão das próximas faturas</h2><div id="forecast"></div></section></div>
+<section><h2>Nova compra no cartão</h2><form class="f" id="fc"><select id="cs" aria-label="Quem comprou"></select><input id="cp" placeholder="Nome, se não usa o painel" aria-label="Nome de fora"><select id="cc" required aria-label="Cartão"></select><label>Primeira fatura <input id="cm" type="month" required></label><input id="cd" required placeholder="Compra" aria-label="Compra"><input type="text" inputmode="decimal" id="cv" required placeholder="Valor total" aria-label="Valor total"><input id="cn" type="number" min="1" max="48" required placeholder="Nº de parcelas" aria-label="Parcelas"><button class="p">Lançar</button><button type="button" id="cancelar" hidden>Cancelar</button></form></section><section><h2>Compras de outras pessoas</h2><div id="lc"></div></section>
+<section><h2>Minhas compras e parcelas</h2><div id="purchaseList"></div></section><section><h2>Previsão das próximas faturas</h2><div id="forecast"></div></section></div>
 <div data-t="Cobrar"><section><h2>Nova cobrança</h2><form class="f" id="fk"><select id="kp" required aria-label="Pessoa"></select><input id="kd" required placeholder="Ex.: Aluguel" aria-label="Descrição"><input type="text" inputmode="decimal" id="kv" required placeholder="Valor" aria-label="Valor"><button class="p">Cobrar</button></form><div id="env"></div></section></div>
 </div></main>
 <script type="module">
@@ -253,7 +256,7 @@ function draw(){
  $('lc').replaceChildren(...Object.entries(C).filter(([id,c])=>!c.kind).map(([id,c])=>{const cent=Math.round(c.valor*100),base=Math.round(cent/c.n),prox=c.pagas+1,v=(prox===c.n?cent-base*(c.n-1):base)/100,done=c.pagas>=c.n,cid=id+'-'+prox,sent=S[cid];
   return row(((c.para&&N[c.para]?.nome)||c.pessoa)+' · '+c.desc+' · '+(done?'quitado':'parcela '+prox+'/'+c.n+' '+brl(v)),
    !done&&c.para&&(sent?el('span','enviada '):btn('Cobrar',()=>cobrar(c.para,cid,{desc:c.desc+' (cartão '+prox+'/'+c.n+')',v,mes:$('mes').value}))),
-   !done&&btn('Recebi',()=>w(priv()+'/'+id,{...c,pagas:prox})),del(()=>w(priv()+'/'+id)))}));
+   !done&&btn('Recebi',()=>w(priv()+'/'+id,{...c,pagas:prox})),btn('Editar',()=>editar(id)),del(()=>w(priv()+'/'+id)))}));
  $('env').replaceChildren(el('h2','A receber (todos os meses): '+brl(rec0())),...Object.entries(S).filter(x=>x[1].mes===mes||(A[x[0]]&&!x[1].ok)).map(([id,c])=>row(((N[c.para]||{}).nome||'?')+' · '+c.desc+' · '+brl(c.v)+(c.ok?' · pago ✓':A[id]?' · diz que pagou':' · pendente'),
   !c.ok&&btn('Confirmar pagamento',async()=>{await w(cp_(c.para,id),{de:uid,desc:c.desc,v:c.v,mes:c.mes,pago:true,ok:true})&&w(priv()+'/lists/enviadas/'+id,{...c,ok:true})}),
   del(async()=>{await w(cp_(c.para,id))&&w(priv()+'/lists/enviadas/'+id)}))));
@@ -261,22 +264,40 @@ function draw(){
 function monthAdd(m,n){const [y,k]=m.split('-').map(Number);const d=new Date(y,k-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function installment(c,i){const cents=Math.round(c.valor*100),base=Math.floor(cents/c.n),extra=cents%c.n;return (base+(i<extra?1:0))/100}
 function partAt(c,mes){const [y,m]=mes.split('-').map(Number),[a,b]=c.inicio.split('-').map(Number),i=(y-a)*12+m-b;return i>=0&&i<c.n?{i,v:installment(c,i)}:null}
+let editando=null;
+function modoEdicao(id){editando=id;$('fc').querySelector('button.p').textContent=id?'Salvar alteração':'Lançar';$('cancelar').hidden=!id}
+function editar(id){const c=C[id],meu=c.kind==='purchase';tab='Cartões';draw();modoEdicao(id);
+ $('cs').value=meu?'eu':(N[c.para]&&c.para!==uid?c.para:'');$('cp').value=meu||$('cs').value?'':c.pessoa;$('cc').value=C[c.cartao]?c.cartao:'';
+ if(c.inicio)$('cm').value=c.inicio;else $('cm').value=$('mes').value;
+ $('cd').value=c.desc;$('cv').value=String(c.valor).replace('.',',');$('cn').value=c.n;$('fc').scrollIntoView({behavior:'smooth',block:'center'})}
 function drawCards(mes){
  const cards=Object.entries(C).filter(([id,c])=>c.kind==='card'), purchases=Object.entries(C).filter(([id,c])=>c.kind==='purchase'||!c.kind).map(([id,c])=>{if(c.kind)return[id,c];
   const t=new Date(parseInt(id.slice(0,-4),36));return[id,{...c,orig:c,desc:c.desc+' ('+c.pessoa+')',inicio:c.inicio||t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0'),pagas:Array.from({length:c.pagas},(_,i)=>i)}]});
- const sel=$('cardSelect'),old=sel.value;sel.replaceChildren(new Option('Selecione o cartão',''),...cards.map(([id,c])=>new Option(c.nome,id)));if(cards.some(x=>x[0]===old))sel.value=old;
  $('cardList').replaceChildren(...cards.map(([id,c])=>row(c.nome,del(()=>{if(purchases.some(x=>x[1].cartao===id)){$('st').textContent='Remova as compras deste cartão antes de excluí-lo.';return}w(priv()+'/'+id)}))));
  if(!cards.length)$('cardList').append(el('p','Cadastre um cartão para começar.','mu'));
  const active=purchases.map(([id,c])=>({id,c,p:partAt(c,mes)})).filter(x=>x.p&&!(x.c.pagas||[]).includes(x.p.i));
  const total=active.reduce((s,x)=>s+x.p.v,0);$('cardSummary').replaceChildren(el('div','Parcelas em aberto no mês','mu'),el('div',brl(total),'big'));
  [...cards.map(([i,c])=>[i,c.nome]),['','Sem cartão informado']].forEach(([i,n])=>{const v=active.filter(x=>(C[x.c.cartao]?x.c.cartao:'')===i).reduce((t,x)=>t+x.p.v,0);if(v)$('cardSummary').append(row(n,el('strong',brl(v))))});
- $('purchaseList').replaceChildren(...purchases.map(([id,c])=>{const box=el('div',null,'c');box.append(row((C[c.cartao]?.nome||'Cartão')+' · '+c.desc+' · '+brl(c.valor),del(()=>w(priv()+'/'+id))));if(c.orig){const sel=el('select');sel.setAttribute('aria-label','Cartão');sel.append(new Option('Escolha o cartão',''),...cards.map(([i,k])=>new Option(k.nome,i)));sel.value=C[c.cartao]?c.cartao:'';sel.onchange=()=>w(priv()+'/'+id,{...c.orig,cartao:sel.value,inicio:c.inicio});box.append(sel,el('div',c.pagas.length+' de '+c.n+' parcelas recebidas (marque em Minha aba)','mu'));return box}for(let i=0;i<c.n;i++){const paid=(c.pagas||[]).includes(i);box.append(row(check((i+1)+'/'+c.n+' · '+monthAdd(c.inicio,i)+' · '+brl(installment(c,i)),paid,async v=>{const a=new Set(c.pagas||[]);if(v)a.add(i);else a.delete(i);await w(priv()+'/'+id,{...c,pagas:[...a]})}))) }return box}));
+ $('purchaseList').replaceChildren(...purchases.filter(([i,c])=>!c.orig||!C[c.cartao]).map(([id,c])=>{const box=el('div',null,'c');box.append(row((C[c.cartao]?.nome||'Cartão')+' · '+c.desc+' · '+brl(c.valor),del(()=>w(priv()+'/'+id))));if(c.orig){const sel=el('select');sel.setAttribute('aria-label','Cartão');sel.append(new Option('Escolha o cartão',''),...cards.map(([i,k])=>new Option(k.nome,i)));sel.value=C[c.cartao]?c.cartao:'';sel.onchange=()=>w(priv()+'/'+id,{...c.orig,cartao:sel.value,inicio:c.inicio});box.append(sel,el('div',c.pagas.length+' de '+c.n+' parcelas recebidas (marque em Minha aba)','mu'));return box}for(let i=0;i<c.n;i++){const paid=(c.pagas||[]).includes(i);box.append(row(check((i+1)+'/'+c.n+' · '+monthAdd(c.inicio,i)+' · '+brl(installment(c,i)),paid,async v=>{const a=new Set(c.pagas||[]);if(v)a.add(i);else a.delete(i);await w(priv()+'/'+id,{...c,pagas:[...a]})}))) }return box}));
  if(!purchases.length)$('purchaseList').append(el('p','Nenhuma compra cadastrada.','mu'));
-  const fat=purchases.map(([id,c])=>({id,c,p:partAt(c,mes)})).filter(x=>x.p);
+  const nomeDe=c=>c.orig?c.orig.pessoa.trim():'',outros=purchases.filter(([i,c])=>c.orig),nomes=new Map(outros.map(([i,c])=>[nomeDe(c).toLowerCase(),nomeDe(c)]));
+ const antes=$('quem').value;$('quem').replaceChildren(new Option('Todas as pessoas',''),new Option('Só as minhas','*eu'),...[...nomes].map(([k,v])=>new Option(v,k)));$('quem').value=antes==='*eu'||nomes.has(antes)?antes:'';
+ const q=$('quem').value,passa=c=>!q||(q==='*eu'?!c.orig:nomeDe(c).toLowerCase()===q);
+ const fat=purchases.filter(([i,c])=>passa(c)).map(([id,c])=>({id,c,p:partAt(c,mes)})).filter(x=>x.p);
  const soPart=a=>a.reduce((t,x)=>t+x.p.v,0);
- $('fat').replaceChildren(el('div',brl(soPart(fat)),'big'),el('div','Minha parte '+brl(soPart(fat.filter(x=>!x.c.orig)))+' · De outras pessoas '+brl(soPart(fat.filter(x=>x.c.orig))),'mu'),...fat.map(({id,c,p})=>{const path=priv()+'/'+id,pagas=c.pagas||[],t=(C[c.cartao]?.nome||'Sem cartão')+' · '+c.desc+' · '+(p.i+1)+'/'+c.n+' · '+brl(p.v);
-  if(c.orig)return row(t+' · de outra pessoa',btn('É compra minha',()=>w(path,{kind:'purchase',cartao:c.cartao||'',desc:c.orig.desc,valor:c.valor,n:c.n,inicio:c.inicio,pagas})));
-  return row(check(t,pagas.includes(p.i),v=>{const a=new Set(pagas);if(v)a.add(p.i);else a.delete(p.i);w(path,{...c,pagas:[...a]})}))}));
+ $('fat').replaceChildren(el('div',brl(soPart(fat)),'big'),el('div','Minha parte '+brl(soPart(fat.filter(x=>!x.c.orig)))+' · De outras pessoas '+brl(soPart(fat.filter(x=>x.c.orig))),'mu'),);
+ const grupos={};fat.forEach(x=>(grupos[C[x.c.cartao]?.nome||'Sem cartão']??=[]).push(x));
+ Object.entries(grupos).forEach(([nome,itens])=>{const h=el('div',null,'fg');h.append(el('span',nome),el('b',brl(soPart(itens))));$('fat').append(h);
+  itens.forEach(({id,c,p})=>{const path=priv()+'/'+id,pagas=c.pagas||[],linha=el('div',null,'fi'),box=el('span'),txt=el('div'),sub=el('small','Parcela '+(p.i+1)+'/'+c.n+' · '+(c.orig?c.orig.pessoa:'Minha'));
+   if(c.orig)sub.append(btn('É minha',()=>w(path,{kind:'purchase',cartao:c.cartao||'',desc:c.orig.desc,valor:c.valor,n:c.n,inicio:c.inicio,pagas})));
+   else{const i=el('input');i.type='checkbox';i.checked=pagas.includes(p.i);i.setAttribute('aria-label','Paguei '+c.desc);i.onchange=()=>{const z=new Set(pagas);if(i.checked)z.add(p.i);else z.delete(p.i);w(path,{...c,pagas:[...z]})};box.append(i)}
+   sub.append(btn('Editar',()=>editar(id)));txt.append(el('div',c.orig?c.orig.desc:c.desc),sub);linha.append(box,txt,el('b',brl(p.v)));$('fat').append(linha)})});
+ if(q&&q!=='*eu'){let noMes=0,total=0;const dele=outros.filter(([i,c])=>passa(c));
+  dele.forEach(([id,c])=>{for(let i=0;i<c.n;i++){if((c.pagas||[]).includes(i)||S[id+'-'+(i+1)]?.ok)continue;const v=installment(c,i);total+=v;if(monthAdd(c.inicio,i)===mes)noMes+=v}});
+  const ids=new Set(dele.map(([i,c])=>c.orig.para).filter(Boolean)),cartao=new Set(outros.map(x=>x[0]));
+  const avulsas=Object.entries(S).filter(([id,c])=>ids.has(c.para)&&!c.ok&&!cartao.has(id.slice(0,id.lastIndexOf('-')))).reduce((t,[i,c])=>t+c.v,0);
+  const res=el('div',null,'c');res.append(row(nomes.get(q)+' deve neste mês (cartão)',el('b',brl(noMes))),row('Total no cartão, com parcelas futuras',el('b',brl(total))));
+  if(avulsas)res.append(row('Outras cobranças pendentes',el('b',brl(avulsas))),row('Total geral',el('b',brl(total+avulsas))));$('fat').prepend(res)}
  if(!fat.length)$('fat').append(el('p','Nenhuma parcela neste mês. Confira o mês no topo e o mês da primeira fatura.','mu'));
  $('forecast').replaceChildren(...Array.from({length:12},(_,i)=>{const m=monthAdd(mes,i),v=purchases.reduce((s,[id,c])=>{const p=partAt(c,m);return s+(p&&!(c.pagas||[]).includes(p.i)?p.v:0)},0);return row(m,el('strong',brl(v)))}));
 }
@@ -287,15 +308,17 @@ on('fo',()=>w(($('om').value==='familia'?'metas/':priv()+'/lists/metas/')+nid(),
 $('jd').oninput=()=>{if(/aluguel/i.test($('jd').value))$('jn').value=4};
 on('fj',()=>w('conjunto/'+nid(),{desc:$('jd').value,v:num($('jv').value),n:Math.max(1,Math.round(+$('jn').value)||1),resp:$('jr').value,mes:$('mes').value,pago:false}));
 on('fp',()=>{const m=doMes(),t=$('pt').value;return salvaMes({...m,[t]:[...m[t],{n:$('pn').value,v:num($('pv').value)}]})});
-on('fc',()=>{const p=$('cs').value,cartao=$('cc').value,inicio=$('cm').value;
- if(p==='eu')return w(priv()+'/'+nid(),{kind:'purchase',cartao,desc:$('cd').value,valor:num($('cv').value),n:+$('cn').value,inicio,pagas:[]});
- const n=p?N[p].nome:$('cp').value.trim();if(!n)return false;return w(priv()+'/'+nid(),{pessoa:n,para:p,cartao,inicio,desc:$('cd').value,valor:num($('cv').value),n:+$('cn').value,pagas:0})});
-$('purchaseMonth').value=$('mes').value;
+on('fc',async()=>{const p=$('cs').value,id=editando||nid(),ant=C[editando],n=+$('cn').value,base={cartao:$('cc').value,inicio:$('cm').value,desc:$('cd').value,valor:num($('cv').value),n};
+ const qtd=ant?Math.min(n,Array.isArray(ant.pagas)?ant.pagas.length:ant.pagas||0):0;
+ let item;
+ if(p==='eu')item={...base,kind:'purchase',pagas:Array.isArray(ant?.pagas)?ant.pagas.filter(i=>i<n):Array.from({length:qtd},(_,i)=>i)};
+ else{const nome=p?N[p].nome:$('cp').value.trim();if(!nome){$('cp').focus();return false}item={...base,pessoa:nome,para:p,pagas:qtd}}
+ const ok=await w(priv()+'/'+id,item);if(ok)modoEdicao(null);return ok});
+$('cancelar').onclick=()=>{$('fc').reset();modoEdicao(null)};
 on('cardForm',()=>w(priv()+'/'+nid(),{kind:'card',nome:$('cardName').value.trim()}));
-on('purchaseForm',()=>{const cartao=$('cardSelect').value;if(!C[cartao]||C[cartao].kind!=='card')return false;const valor=num($('purchaseTotal').value),n=+$('purchaseN').value;if(!Number.isInteger(n)||n<1||Math.round(valor*100)<n)return false;return w(priv()+'/'+nid(),{kind:'purchase',cartao,desc:$('purchaseDesc').value,valor,n,inicio:$('purchaseMonth').value,pagas:[]})});
 on('fk',()=>cobrar($('kp').value,nid(),{desc:$('kd').value,v:num($('kv').value),mes:$('mes').value}));
 ['Passagem de avião','Visto','Gastos na Disney','Reserva de emergência','Carro'].forEach(n=>$('sug').append(btn('+ '+n,()=>{$('on').value=n;$('oa').focus()})));
-$('mes').onchange=()=>{$('purchaseMonth').value=$('mes').value;draw()};
+$('mes').onchange=()=>{draw()};
 async function refresh(){if(!uid)return;const d=await api('snapshot');const collect=p=>Object.fromEntries(Object.entries(d).filter(([k])=>k.startsWith(p+'/')&&!k.slice(p.length+1).includes('/')).map(([k,v])=>[k.slice(p.length+1),v]));N=collect('membros');M=collect('metas');Q=collect(priv()+'/lists/metas');G=collect('guardado');J=collect('conjunto');C=collect(priv());P=collect(priv()+'/lists/meses');S=collect(priv()+'/lists/enviadas');K=collect('cobrancas/'+uid+'/itens');A=collect('avisos/'+uid+'/itens');$('st').textContent='Olá, '+(N[uid]?.nome||'família')+'!';draw()}
 async function start(){const s=await api('session');uid=s.uid;owner=s.admin;db=!!uid;$('auth').hidden=!!uid;$('panel').hidden=!uid;$('account').hidden=!uid;$('st').textContent=uid?'Conectado':'Acesse sua conta ou use um convite.';if(uid){await refresh();ouvir()}}
 let ouvindo=false;
@@ -310,6 +333,7 @@ function ouvir(){
    ...abertas.map(c=>row((N[c.de]?.nome||'Alguém')+' · '+c.desc+' · '+brl(c.v),btn('Ver',()=>{tab='Minha aba';$('mes').value=c.mes;draw()}))));
  });
 }
+$('quem').onchange=draw;
 $('toggle').onclick=()=>{$('register').hidden=!$('register').hidden};
 async function authenticate(mode){try{await api('auth',{mode,email:$('email').value,password:$('password').value,nome:$('regname').value,invite:$('invite').value});$('password').value='';await start()}catch(e){$('authmsg').textContent=e.message}}
 $('login').onsubmit=e=>{e.preventDefault();authenticate('login')};$('signup').onclick=()=>authenticate('register');
